@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041229-1A37-HopkinsMunagiAffineScaledArndtCompositions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s,t$ be relatively prime positive integers, let $k\\in\\mathbb{Z}$, and let $n$ be a nonnegative integer. Write $A_{s,t,k}(n)$ for the number of ordered lists of positive integers $(c_1,\\ldots,c_\\ell)$ of sum $n$. For every $1\\le i\\le\\lfloor\\ell/2\\rfloor$, the list must satisfy $sc_{2i-1}>tc_{2i}+k$. Hopkins and Munagi ask for a unified treatment of these compositions. Set\n\n$$\nL=s+t,\\qquad B=\\max\\left(0,\\left\\lfloor\\frac{s-k-1}{t}\\right\\rfloor\\right),\\qquad\nb_r=B+r,\\qquad d_r=b_r+\\left\\lfloor\\frac{tb_r+k}{s}\\right\\rfloor+1\\quad(1\\le r\\le s).\n$$\n\nProve the following coefficient formula uniformly in the stated parameters.\n\n$$\nA_{s,t,k}(n)\n=[x^n]\\frac{1-x^L}\n{(1-x^L)\\left(1-\\sum_{j=1}^{B+1}x^j\\right)-\\sum_{r=1}^s x^{d_r}}.\n$$",
+          "title": "Uniform enumeration of affine scaled Arndt compositions (Hopkins–Munagi)",
+          "value": "The rational series specifies the entire counting sequence for each choice of scales and signed offset."
+        },
+        "zh": {
+          "statement": "设 $s,t$ 为互素的正整数，$k\\in\\mathbb{Z}$，$n$ 为非负整数。令 $A_{s,t,k}(n)$ 为如下有序正整数列 $(c_1,\\ldots,c_\\ell)$ 的个数。该数列各项之和为 $n$，且对每个 $1\\le i\\le\\lfloor\\ell/2\\rfloor$ 都有 $sc_{2i-1}>tc_{2i}+k$。Hopkins 和 Munagi 提出对这类组合进行统一研究。定义\n\n$$\nL=s+t,\\qquad B=\\max\\left(0,\\left\\lfloor\\frac{s-k-1}{t}\\right\\rfloor\\right),\\qquad\nb_r=B+r,\\qquad d_r=b_r+\\left\\lfloor\\frac{tb_r+k}{s}\\right\\rfloor+1\\quad(1\\le r\\le s).\n$$\n\n证明下列系数公式对上述全部参数成立。\n\n$$\nA_{s,t,k}(n)\n=[x^n]\\frac{1-x^L}\n{(1-x^L)\\left(1-\\sum_{j=1}^{B+1}x^j\\right)-\\sum_{r=1}^s x^{d_r}}.\n$$",
+          "title": "仿射缩放 Arndt 组合的统一计数（Hopkins–Munagi）",
+          "value": "给定尺度与任意整数偏移量，这个有理生成函数给出整个计数数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brian Hopkins",
+          "Augustine Munagi"
+        ],
+        "locator": "§3, “Affine scaled Arndt compositions,” printed p. 4, sole paragraph, beginning “A natural next step in the study”.",
+        "path": "README.md",
+        "prior_credit": "Hopkins and Munagi treat the zero offset in §2, Theorem 1 and Corollary 2, and ask for a unified treatment with arbitrary integer offset in §3. The cited TrureTuring theorem proves the coefficient formula for all positive scales, including the coprime scales of the question.",
+        "revision": "dc9b4425e1bb514872f47bd93e1d10a4ba31f0ed",
+        "sha256": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41"
+      },
+      "state": "preparing",
+      "target_digest": "3ee04fa7f7754a4bb0b5a9a5f88ef3e88eda5bb14e812914f016b4bf974f7a91"
+    }
+  }
 }
