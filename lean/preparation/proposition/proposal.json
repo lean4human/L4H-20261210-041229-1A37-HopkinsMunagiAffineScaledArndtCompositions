@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s,t$ be relatively prime positive integers, let $k\\in\\mathbb{Z}$, and let $n$ be a nonnegative integer.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (s t : ℕ) (k : ℤ) (n : ℕ), 0 < s → 0 < t → Nat.Coprime s t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A_{s,t,k}(n)$ for the number of ordered lists of positive integers $(c_1,\\ldots,c_\\ell)$ of sum $n$. For every $1\\le i\\le\\lfloor\\ell/2\\rfloor$, the list must satisfy $sc_{2i-1}>tc_{2i}+k$.",
+      "id": "ordered-paired-compositions",
+      "lean_fragment": "def HopkinsMunagiAffineArndt.Paired (s t : ℕ) (k : ℤ) : List ℕ → Prop\n  | a :: b :: rest =>\n      (t : ℤ) * b + k < (s : ℤ) * a ∧ HopkinsMunagiAffineArndt.Paired s t k rest\n  | _ => True\n\nnoncomputable def HopkinsMunagiAffineArndt.count (s t : ℕ) (k : ℤ) (n : ℕ) : ℕ :=\n  Nat.card {c : Composition n // HopkinsMunagiAffineArndt.Paired s t k c.blocks}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the list has odd length, its last part is unrestricted apart from positivity. The empty list is the unique composition of $0$.",
+      "id": "singleton-and-empty",
+      "lean_fragment": "  | _ => True\n\nnoncomputable def HopkinsMunagiAffineArndt.count (s t : ℕ) (k : ℤ) (n : ℕ) : ℕ :=\n  Nat.card {c : Composition n // HopkinsMunagiAffineArndt.Paired s t k c.blocks}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL=s+t,\\qquad B=\\max\\left(0,\\left\\lfloor\\frac{s-k-1}{t}\\right\\rfloor\\right),\\qquad\nb_r=B+r,\\qquad d_r=b_r+\\left\\lfloor\\frac{tb_r+k}{s}\\right\\rfloor+1\\quad(1\\le r\\le s).\n$$",
+      "id": "cutoff-and-exponents",
+      "lean_fragment": "private def HopkinsMunagiAffineArndt.cutoff (s t : ℕ) (k : ℤ) : ℕ :=\n  (((s : ℤ) - k - 1) / t).toNat\n\nprivate noncomputable def HopkinsMunagiAffineArndt.initialPolynomial (B : ℕ) :\n    PowerSeries ℤ :=\n  ∑ j ∈ Finset.range (B + 1), X ^ (j + 1)\n\nprivate def HopkinsMunagiAffineArndt.progressionExponent (s t : ℕ) (k : ℤ) (r : ℕ) :\n    ℕ :=\n  let b := HopkinsMunagiAffineArndt.cutoff s t k + r\n  ((b : ℤ) + ((t : ℤ) * b + k) / s + 1).toNat\n\nnoncomputable def HopkinsMunagiAffineArndt.denominator (s t : ℕ) (k : ℤ) :\n    PowerSeries ℤ :=\n  let B := HopkinsMunagiAffineArndt.cutoff s t k\n  (1 - X ^ (s + t)) * (1 - HopkinsMunagiAffineArndt.initialPolynomial B) -\n    ∑ i ∈ Finset.range s, X ^ HopkinsMunagiAffineArndt.progressionExponent s t k (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following coefficient formula uniformly in the stated parameters.\n\n$$\nA_{s,t,k}(n)\n=[x^n]\\frac{1-x^L}\n{(1-x^L)\\left(1-\\sum_{j=1}^{B+1}x^j\\right)-\\sum_{r=1}^s x^{d_r}}.\n$$",
+      "id": "uniform-coefficient-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (s t : ℕ) (k : ℤ) (n : ℕ), 0 < s → 0 < t → Nat.Coprime s t →\n    (HopkinsMunagiAffineArndt.count s t k n : ℤ) =\n      coeff n\n        ((1 - X ^ (s + t)) * invOfUnit (HopkinsMunagiAffineArndt.denominator s t k) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The floors round toward negative infinity. Take the quotient in $\\mathbb{Z}[[x]]$, where the denominator has constant coefficient $1$. The notation $[x^n]$ denotes extraction of the coefficient of $x^n$.",
+      "id": "formal-series-and-floors",
+      "lean_fragment": "private def HopkinsMunagiAffineArndt.cutoff (s t : ℕ) (k : ℤ) : ℕ :=\n  (((s : ℤ) - k - 1) / t).toNat\n\nprivate noncomputable def HopkinsMunagiAffineArndt.initialPolynomial (B : ℕ) :\n    PowerSeries ℤ :=\n  ∑ j ∈ Finset.range (B + 1), X ^ (j + 1)\n\nprivate def HopkinsMunagiAffineArndt.progressionExponent (s t : ℕ) (k : ℤ) (r : ℕ) :\n    ℕ :=\n  let b := HopkinsMunagiAffineArndt.cutoff s t k + r\n  ((b : ℤ) + ((t : ℤ) * b + k) / s + 1).toNat\n\nnoncomputable def HopkinsMunagiAffineArndt.denominator (s t : ℕ) (k : ℤ) :\n    PowerSeries ℤ :=\n  let B := HopkinsMunagiAffineArndt.cutoff s t k\n  (1 - X ^ (s + t)) * (1 - HopkinsMunagiAffineArndt.initialPolynomial B) -\n    ∑ i ∈ Finset.range s, X ^ HopkinsMunagiAffineArndt.progressionExponent s t k (i + 1)\n\n/-- Uniform enumeration for the affine scaled Arndt question in §3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (s t : ℕ) (k : ℤ) (n : ℕ), 0 < s → 0 < t → Nat.Coprime s t →\n    (HopkinsMunagiAffineArndt.count s t k n : ℤ) =\n      coeff n\n        ((1 - X ^ (s + t)) * invOfUnit (HopkinsMunagiAffineArndt.denominator s t k) 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc9b4425e1bb514872f47bd93e1d10a4ba31f0ed",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact rational-series coefficient for all coprime positive scales, all integer offsets and every nonnegative weight, with the empty composition included.",
+      "credit": "Brian Hopkins and Augustine Munagi pose the question in §3 of Scaled Arndt Compositions and address zero offset in §2. The coefficient formula is proved in the cited fixed TrureTuring declaration.",
+      "motivation": "Hopkins and Munagi ask for a uniform way to treat affine scaled Arndt compositions with an arbitrary signed offset. The generating function specifies the count at every weight.",
+      "statement": "Let $s,t$ be relatively prime positive integers, let $k\\in\\mathbb{Z}$, and let $n$ be a nonnegative integer. Write $A_{s,t,k}(n)$ for the number of ordered lists of positive integers $(c_1,\\ldots,c_\\ell)$ of sum $n$. For every $1\\le i\\le\\lfloor\\ell/2\\rfloor$, the list must satisfy $sc_{2i-1}>tc_{2i}+k$. Hopkins and Munagi ask for a unified treatment of these compositions. Set\n\n$$\nL=s+t,\\qquad B=\\max\\left(0,\\left\\lfloor\\frac{s-k-1}{t}\\right\\rfloor\\right),\\qquad\nb_r=B+r,\\qquad d_r=b_r+\\left\\lfloor\\frac{tb_r+k}{s}\\right\\rfloor+1\\quad(1\\le r\\le s).\n$$\n\nProve the following coefficient formula uniformly in the stated parameters.\n\n$$\nA_{s,t,k}(n)\n=[x^n]\\frac{1-x^L}\n{(1-x^L)\\left(1-\\sum_{j=1}^{B+1}x^j\\right)-\\sum_{r=1}^s x^{d_r}}.\n$$",
+      "title": "Uniform enumeration of affine scaled Arndt compositions (Hopkins–Munagi)"
+    },
+    "zh": {
+      "contribution": "冻结目标针对全部互素正整数尺度、整数偏移和非负总和陈述精确的系数恒等式，保留奇数长度的末项和总和为零的空组合。",
+      "credit": "Brian Hopkins 和 Augustine Munagi 在《Scaled Arndt Compositions》第 3 节提出问题，并在第 2 节处理零偏移情形。所引 TrureTuring 固定声明证明系数公式。",
+      "motivation": "Hopkins 和 Munagi 在论文第 3 节寻求统一处理任意整数偏移的仿射缩放 Arndt 组合。有理生成函数给出每个总和对应的组合数。",
+      "statement": "设 $s,t$ 为互素的正整数，$k\\in\\mathbb{Z}$，$n$ 为非负整数。令 $A_{s,t,k}(n)$ 为如下有序正整数列 $(c_1,\\ldots,c_\\ell)$ 的个数。该数列各项之和为 $n$，且对每个 $1\\le i\\le\\lfloor\\ell/2\\rfloor$ 都有 $sc_{2i-1}>tc_{2i}+k$。Hopkins 和 Munagi 提出对这类组合进行统一研究。定义\n\n$$\nL=s+t,\\qquad B=\\max\\left(0,\\left\\lfloor\\frac{s-k-1}{t}\\right\\rfloor\\right),\\qquad\nb_r=B+r,\\qquad d_r=b_r+\\left\\lfloor\\frac{tb_r+k}{s}\\right\\rfloor+1\\quad(1\\le r\\le s).\n$$\n\n证明下列系数公式对上述全部参数成立。\n\n$$\nA_{s,t,k}(n)\n=[x^n]\\frac{1-x^L}\n{(1-x^L)\\left(1-\\sum_{j=1}^{B+1}x^j\\right)-\\sum_{r=1}^s x^{d_r}}.\n$$",
+      "title": "仿射缩放 Arndt 组合的统一计数（Hopkins–Munagi）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041229-1A37-HopkinsMunagiAffineScaledArndtCompositions",
+  "review_scope": {
+    "boundary_cases": "Paired accepts an empty list or single part. Strict equality of the two affine sides is excluded. B may be zero, and the coefficient formula includes n=0.",
+    "correspondence": {
+      "conclusion": "For each allowed tuple, wishpool_target_prop equates the finite count with the coefficient of the displayed rational formal power series over ℤ.",
+      "correspondence": "The recursive list filter uses the exact strict affine comparison. The finite sums use the displayed one-based index ranges, and inversion at the constant unit 1 gives the displayed quotient.",
+      "definitions": "The target represents ordered positive parts of total weight n by Composition n and uses Paired on its blocks. The formal series uses the frozen cutoff and the two finite exponent ranges.",
+      "hypotheses": "The scales are positive and coprime, the offset is any integer, and the weight is any natural number. These are the restrictions of the manuscript and the conventions of §§2–3.",
+      "reviewer": "site-review-xxaXMH3uUsjZC714t8LD2pygOBBIQxMp7_m_ktBeP5Y",
+      "scope": "The coefficient formula specifies the full counting sequence for the §3 family. The affirmative formula comes from the fixed TrureTuring theorem. The article supplies the question and proves the zero-offset results in §2.",
+      "source_statement": "In §3 on printed p. 4 of arXiv:2509.20521v1, Hopkins and Munagi ask for a unified treatment of the strict affine inequalities on composition pairs."
+    },
+    "dependencies": "The target uses Mathlib Composition, Nat.Coprime and integer formal power series. The pinned TrureTuring count_eq_coefficient supplies the coefficient identity for all positive scales.",
+    "domains": "Composition n is a finite type of lists of positive natural parts summing to n. The scales and weight are natural, the offset is signed, and the power series coefficients are integers.",
+    "nonvacuity": "Every admissible choice of parameters has the empty composition at weight zero and a singleton at each positive weight. The denominator has the constant unit 1.",
+    "preparer": "site-publication-dc9b4425e1bb514872f47bd93e1d10a4ba31f0ed",
+    "reviewer": "site-review-xxaXMH3uUsjZC714t8LD2pygOBBIQxMp7_m_ktBeP5Y",
+    "source_sha256": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41",
+    "target_digest": "3ee04fa7f7754a4bb0b5a9a5f88ef3e88eda5bb14e812914f016b4bf974f7a91"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brian Hopkins",
+      "Augustine Munagi"
+    ],
+    "locator": "§3, “Affine scaled Arndt compositions,” printed p. 4, sole paragraph, beginning “A natural next step in the study”.",
+    "path": "README.md",
+    "prior_credit": "Hopkins and Munagi treat the zero offset in §2, Theorem 1 and Corollary 2, and ask for a unified treatment with arbitrary integer offset in §3. The cited TrureTuring theorem proves the coefficient formula for all positive scales, including the coprime scales of the question.",
+    "revision": "dc9b4425e1bb514872f47bd93e1d10a4ba31f0ed",
+    "sha256": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41"
+  },
+  "source_digest": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41",
+  "sources": {
+    "README.md": {
+      "sha256": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Composition\nimport Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- Check the inequality on each complete consecutive pair. -/\ndef HopkinsMunagiAffineArndt.Paired (s t : ℕ) (k : ℤ) : List ℕ → Prop\n  | a :: b :: rest =>\n      (t : ℤ) * b + k < (s : ℤ) * a ∧ HopkinsMunagiAffineArndt.Paired s t k rest\n  | _ => True\n\nnoncomputable def HopkinsMunagiAffineArndt.count (s t : ℕ) (k : ℤ) (n : ℕ) : ℕ :=\n  Nat.card {c : Composition n // HopkinsMunagiAffineArndt.Paired s t k c.blocks}\n\nprivate def HopkinsMunagiAffineArndt.cutoff (s t : ℕ) (k : ℤ) : ℕ :=\n  (((s : ℤ) - k - 1) / t).toNat\n\nprivate noncomputable def HopkinsMunagiAffineArndt.initialPolynomial (B : ℕ) :\n    PowerSeries ℤ :=\n  ∑ j ∈ Finset.range (B + 1), X ^ (j + 1)\n\nprivate def HopkinsMunagiAffineArndt.progressionExponent (s t : ℕ) (k : ℤ) (r : ℕ) :\n    ℕ :=\n  let b := HopkinsMunagiAffineArndt.cutoff s t k + r\n  ((b : ℤ) + ((t : ℤ) * b + k) / s + 1).toNat\n\nnoncomputable def HopkinsMunagiAffineArndt.denominator (s t : ℕ) (k : ℤ) :\n    PowerSeries ℤ :=\n  let B := HopkinsMunagiAffineArndt.cutoff s t k\n  (1 - X ^ (s + t)) * (1 - HopkinsMunagiAffineArndt.initialPolynomial B) -\n    ∑ i ∈ Finset.range s, X ^ HopkinsMunagiAffineArndt.progressionExponent s t k (i + 1)\n\n/-- Uniform enumeration for the affine scaled Arndt question in §3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (s t : ℕ) (k : ℤ) (n : ℕ), 0 < s → 0 < t → Nat.Coprime s t →\n    (HopkinsMunagiAffineArndt.count s t k n : ℤ) =\n      coeff n\n        ((1 - X ^ (s + t)) * invOfUnit (HopkinsMunagiAffineArndt.denominator s t k) 1)\n",
+    "state": "preparing",
+    "target_digest": "3ee04fa7f7754a4bb0b5a9a5f88ef3e88eda5bb14e812914f016b4bf974f7a91"
+  },
+  "target_id": "proposition"
+}

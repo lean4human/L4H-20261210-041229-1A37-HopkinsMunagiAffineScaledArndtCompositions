@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weight binder admits zero and the integer binder includes negative, zero and positive offsets. Both scales may equal one.",
+      "clause": "parameter-domain",
+      "conclusion": "After fixing admissible scales and an arbitrary offset and weight, the target equates the integer cast of the count and the indicated coefficient.",
+      "definitions": "The scale domain is encoded by positive natural numbers with Nat.Coprime, and the weight is the natural sum of the positive parts.",
+      "dependencies": "Nat.Coprime expresses relative primality. The uses of integer division and powers are in definitions evaluated under the two positivity hypotheses.",
+      "hypotheses": "The two positivity implications and the coprimality implication reproduce the three restrictions on the scales in §3. The offset is unrestricted.",
+      "nonvacuity": "The admissible scales include s=t=1, and every allowed parameter choice admits the empty composition of zero.",
+      "quantifiers": "Lean quantifies every ordered pair of natural scales, each integer offset and all natural weights. Paper §3 quantifies both scales and the signed offset.",
+      "scope_and_credit": "Hopkins and Munagi specify coprime positive scales in §3. The fixed TrureTuring result also covers positive scales with a common factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal sides fail the strict comparison. The recursive call drops both parts, and the final empty or singleton tail satisfies the catch-all branch.",
+      "clause": "ordered-paired-compositions",
+      "conclusion": "The left side counts exactly the lists specified in the frozen manuscript, with each complete odd-even pair satisfying the strict comparison.",
+      "definitions": "Composition n records an ordered list of positive natural parts with sum n. The subtype filters its blocks through Paired, and Nat.card counts that subtype.",
+      "dependencies": "Mathlib Composition supplies positivity and the sum property. The subtype is finite because Composition n is finite.",
+      "hypotheses": "The recursion takes a and b as successive parts, uses signed arithmetic for t*b+k, and requires t*b+k < s*a with the declared scale hypotheses.",
+      "nonvacuity": "For positive n the singleton with part n has no complete pair. At n=0 the empty list is admitted.",
+      "quantifiers": "The condition applies to each complete pair in each ordered list of the specified weight, starting with the first two parts.",
+      "scope_and_credit": "Paper §3 supplies the strict affine comparison and §2 supplies complete pairing. The frozen clause follows the formal §3 wording.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is unique at weight zero. A one-part list at positive weight satisfies Paired, and the role of a longer odd list’s last part is the same.",
+      "clause": "singleton-and-empty",
+      "conclusion": "There is one at weight zero, and an odd list is counted whenever each of its preceding complete pairs passes the affine test.",
+      "definitions": "The catch-all of Paired returns True for a tail with fewer than two parts. Composition n retains positivity for any singleton part.",
+      "dependencies": "The empty and singleton cases follow from the Paired branches together with the positive block and sum conditions of Composition n.",
+      "hypotheses": "The pairing constraint is exhausted after the last full pair. The last part of an odd list must still satisfy the positivity condition of Composition.",
+      "nonvacuity": "The empty list and the positive singleton give actual inhabitants of the subtype for n=0 and for each n>0, respectively.",
+      "quantifiers": "The terminal convention applies to every admissible scale and offset and to all list lengths, including zero and odd lengths.",
+      "scope_and_credit": "Paper §2, p. 1, gives the unpaired final-part convention and pp. 3–4 give the empty composition convention. They carry over to the §3 comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B can be zero, in which case the initial sum still includes x. A negative floor in the cutoff becomes zero, and a positive cutoff is retained.",
+      "clause": "cutoff-and-exponents",
+      "conclusion": "The two Finset ranges use indices j+1 and i+1. Together with the period s+t, this yields both finite sums and the signs in the displayed denominator.",
+      "definitions": "The cutoff uses integer division followed by toNat for max with zero. The progression takes b=B+r and the signed floor of (t*b+k)/s, then adds b+1.",
+      "dependencies": "Int division by positive integers realizes the stated floors, and PowerSeries integer powers use natural exponents. The fixed denominator uses the same definitions.",
+      "hypotheses": "The positive divisors t and s give floor division. For b>B the integer t*b+k is at least s, so the progression exponent is positive before conversion to ℕ.",
+      "nonvacuity": "The ranges have B+1 and s terms, with s positive. The first possible progression index is r=1, so the exponent conversion retains the displayed value.",
+      "quantifiers": "For every allowed s, t and k, the first index range covers j=1 through B+1 and the progression uses precisely r=1 through s.",
+      "scope_and_credit": "The paper poses the unified problem in §3. The cutoff, exponents and specific rational expression are supplied by the frozen formulation and the cited TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 term is included and equals one because the numerator and denominator have constant coefficient one. The coefficient extraction makes no convergence assumption.",
+      "clause": "uniform-coefficient-equality",
+      "conclusion": "The target is the positive coefficient identity as displayed, with numerator 1−X^(s+t) multiplied by the inverse of the explicit denominator.",
+      "definitions": "The left side is the cardinality of the admissible composition subtype, cast to ℤ. On the right, coeff n reads the integer coefficient of the whole quotient.",
+      "dependencies": "PowerSeries.coeff and invOfUnit implement extraction and inversion in PowerSeries ℤ. The upstream denominator_constant and rational_formula justify the inversion at 1.",
+      "hypotheses": "The only parameter restrictions are the positivity and coprimality of the scales. The formal inverse is taken at the constant unit 1.",
+      "nonvacuity": "The defined count and coefficient are meaningful at every admitted tuple, including s=t=1, k=0 and n=0.",
+      "quantifiers": "The equality is required uniformly for every admissible pair of scales, each offset in ℤ and each coefficient index n in ℕ.",
+      "scope_and_credit": "This coefficient identity answers the §3 request for uniform enumeration. The fixed theorem count_eq_coefficient supplies the proof direction, while §2 treats zero offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=0, coefficient extraction is the constant term. The initial powers start at one even if B=0, and all progression powers have positive exponent.",
+      "clause": "formal-series-and-floors",
+      "conclusion": "PowerSeries.invOfUnit with unit argument 1 therefore denotes the inverse used in the displayed formal quotient, whose coefficient is an integer.",
+      "definitions": "Integer division with positive divisors performs the stated floors. The denominator and its inverse belong to PowerSeries ℤ, and coeff n denotes extraction.",
+      "dependencies": "The fixed upstream denominator_constant and rational_formula establish the unit coefficient and the resulting inverse formula. The matching definitions use Mathlib PowerSeries.",
+      "hypotheses": "Both divisors are positive. Every exponent in the two sums is positive, and the positive period ensures the denominator has constant coefficient one.",
+      "nonvacuity": "The invertibility condition follows from the exponent ranges for each allowed s, t and k, so the quotient is defined throughout the requested domain.",
+      "quantifiers": "The floor and inverse conventions apply uniformly to every admissible tuple, with the coefficient notation evaluated at every natural n.",
+      "scope_and_credit": "The quotient and floor notation belong to the frozen enumeration formula and its TrureTuring proof. The authors give a generating function for the zero offset in §2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10ef78dd93d1fa127ab716be067861197bac1a46187a6defd5010e5c1087ac93",
+  "repository": "lean4human/L4H-20261210-041229-1A37-HopkinsMunagiAffineScaledArndtCompositions",
+  "reviewer_operation": "site-review-xxaXMH3uUsjZC714t8LD2pygOBBIQxMp7_m_ktBeP5Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole paragraph of §3 on p. 4 supplies the strict pair condition, coprime positive scales and arbitrary integer offset. The composition definition and complete-pair convention are on p. 1, and the zero-weight convention is at the top of p. 4. The frozen README instantiates the unified-treatment request as an exact coefficient formula at every weight. The clauses account for the domains, ordered composition predicate, terminal conventions, cutoff and progression indices, equality, and formal inversion. Section 1 previews this same question. Section 2 proves the zero-offset case.",
+  "source_digest": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41",
+  "target_id": "proposition"
+}

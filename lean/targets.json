@@ -24,6 +24,30 @@
           "value": "给定尺度与任意整数偏移量，这个有理生成函数给出整个计数数列。"
         }
       },
+      "review": {
+        "boundary_cases": "Paired accepts an empty list or single part. Strict equality of the two affine sides is excluded. B may be zero, and the coefficient formula includes n=0.",
+        "correspondence": {
+          "conclusion": "For each allowed tuple, wishpool_target_prop equates the finite count with the coefficient of the displayed rational formal power series over ℤ.",
+          "correspondence": "The recursive list filter uses the exact strict affine comparison. The finite sums use the displayed one-based index ranges, and inversion at the constant unit 1 gives the displayed quotient.",
+          "definitions": "The target represents ordered positive parts of total weight n by Composition n and uses Paired on its blocks. The formal series uses the frozen cutoff and the two finite exponent ranges.",
+          "hypotheses": "The scales are positive and coprime, the offset is any integer, and the weight is any natural number. These are the restrictions of the manuscript and the conventions of §§2–3.",
+          "reviewer": "site-review-xxaXMH3uUsjZC714t8LD2pygOBBIQxMp7_m_ktBeP5Y",
+          "scope": "The coefficient formula specifies the full counting sequence for the §3 family. The affirmative formula comes from the fixed TrureTuring theorem. The article supplies the question and proves the zero-offset results in §2.",
+          "source_statement": "In §3 on printed p. 4 of arXiv:2509.20521v1, Hopkins and Munagi ask for a unified treatment of the strict affine inequalities on composition pairs."
+        },
+        "dependencies": "The target uses Mathlib Composition, Nat.Coprime and integer formal power series. The pinned TrureTuring count_eq_coefficient supplies the coefficient identity for all positive scales.",
+        "domains": "Composition n is a finite type of lists of positive natural parts summing to n. The scales and weight are natural, the offset is signed, and the power series coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "82ed98dac80eb7259c9bfdec5f086ad398bd1d555f62e045e81f8d635fc86266",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10ef78dd93d1fa127ab716be067861197bac1a46187a6defd5010e5c1087ac93"
+        },
+        "nonvacuity": "Every admissible choice of parameters has the empty composition at weight zero and a singleton at each positive weight. The denominator has the constant unit 1.",
+        "preparer": "site-publication-dc9b4425e1bb514872f47bd93e1d10a4ba31f0ed",
+        "reviewer": "site-review-xxaXMH3uUsjZC714t8LD2pygOBBIQxMp7_m_ktBeP5Y",
+        "source_sha256": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41",
+        "target_digest": "3ee04fa7f7754a4bb0b5a9a5f88ef3e88eda5bb14e812914f016b4bf974f7a91"
+      },
       "source": {
         "authors": [
           "Brian Hopkins",
@@ -35,7 +59,7 @@
         "revision": "dc9b4425e1bb514872f47bd93e1d10a4ba31f0ed",
         "sha256": "a1f7f967d629a6faa979a8e910562ba7bc002e91f781028bb68044395845ad41"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ee04fa7f7754a4bb0b5a9a5f88ef3e88eda5bb14e812914f016b4bf974f7a91"
     }
   }
